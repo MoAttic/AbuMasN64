@@ -1,16 +1,13 @@
 #!/bin/sh
 set -eu
 
-# Inputs: ABUMAS_GNU_AS (GNU MIPS as). Needs a C compiler with static libc, make, python3 and rg.
-if [ "$#" -ne 0 ]; then echo 'usage: ci/check (set ABUMAS_GNU_AS)' >&2; exit 1; fi
+# Input: path or command name of GNU MIPS as. Needs a C compiler with static libc, make, python3 and rg.
+if [ "$#" -ne 1 ]; then echo 'usage: ci/check GNU_MIPS_AS' >&2; exit 1; fi
 for tool in cc make python3 bash rg; do
     command -v "$tool" >/dev/null 2>&1 || { echo "missing tool: $tool" >&2; exit 1; }
 done
 cd "$(dirname "$0")/.."
-if [ -z "${ABUMAS_GNU_AS:-}" ]; then echo 'missing input: ABUMAS_GNU_AS' >&2; exit 1; fi
-ABUMAS_GNU_AS=$(command -v "$ABUMAS_GNU_AS") || { echo "missing tool: $ABUMAS_GNU_AS" >&2; exit 1; }
-export ABUMAS_GNU_AS
 status=0
-bin/test || status=1
+bin/test "$1" || status=1
 bin/hygiene || status=1
 exit "$status"

@@ -12,6 +12,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y binutils-mips-linux-gnu ripgrep
-      - run: ci/check
-        env:
-          ABUMAS_GNU_AS: mips-linux-gnu-as
+      - run: ci/check mips-linux-gnu-as

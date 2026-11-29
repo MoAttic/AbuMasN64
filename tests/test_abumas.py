@@ -5,9 +5,9 @@
 from __future__ import annotations
 
 import json
-import os
 import struct
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -15,13 +15,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 BINARY = ROOT / "build/abumas"
 ASFLAGS = ["-march=vr4300", "-mabi=32", "-EB", "-G0", "--no-pad-sections"]
-
-
-def assembler() -> str:
-    path = os.environ.get("ABUMAS_GNU_AS")
-    if not path:
-        raise RuntimeError("set ABUMAS_GNU_AS to GNU MIPS as")
-    return path
 
 
 def run(*args: str, text: str = "") -> subprocess.CompletedProcess[bytes]:
@@ -42,12 +35,14 @@ def sections(path: Path) -> dict[str, bytes]:
 
 
 class Asn64Tests(unittest.TestCase):
+    assembler: str
+
     def test_fixtures_assemble_to_reference_bytes(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             for source in sorted((ROOT / "tests/fixtures").glob("*.s")):
                 with self.subTest(fixture=source.stem):
                     output = Path(temporary) / (source.stem + ".o")
-                    result = run("asn64", "--as", assembler(), *ASFLAGS, str(source), "-o", str(output))
+                    result = run("asn64", "--as", self.assembler, *ASFLAGS, str(source), "-o", str(output))
                     self.assertEqual(result.returncode, 0, result.stderr.decode())
                     actual = sections(output)
                     for name, content in json.loads(source.with_suffix(".json").read_text()).items():
@@ -100,3 +95,10 @@ class ExpandedMemoryHazardTests(unittest.TestCase):
                 text = result.stdout.decode()
                 between = text.split('mflo $3', 1)[1].split('mult $2,$2', 1)[0]
                 self.assertEqual(between.count('nop'), padding, text)
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        sys.exit("usage: test_abumas.py GNU_MIPS_AS [UNITTEST_ARGS...]")
+    Asn64Tests.assembler = sys.argv.pop(1)
+    unittest.main()

@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
+if [ "$#" -lt 1 ] || [ -z "$1" ]; then echo 'usage: bin/test GNU_MIPS_AS [UNITTEST_ARGS...]' >&2; exit 1; fi
+assembler=$(command -v -- "$1") || { echo "missing tool: $1" >&2; exit 1; }
+shift
 make --no-print-directory
-exec python3 -m unittest discover -s tests "$@"
+exec python3 tests/test_abumas.py "$assembler" "$@"
