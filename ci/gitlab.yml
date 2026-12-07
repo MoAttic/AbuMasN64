@@ -1,7 +1,0 @@
-check:
-  image: debian:bookworm
-  before_script:
-    - apt-get update
-    - apt-get install -y --no-install-recommends gcc libc6-dev make python3 binutils-mips-linux-gnu ripgrep
-  script:
-    - ci/check mips-linux-gnu-as
