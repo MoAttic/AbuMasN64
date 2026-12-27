@@ -1,0 +1,611 @@
+	.file	1 "sample.i"
+.macro glabel label
+    .global \label
+    \label:
+.endm
+.macro dlabel label
+    .global \label
+    \label:
+.endm
+.macro move a, b
+    addu \a, \b, $0
+.endm
+.macro b target
+    bgez $0, \target
+.endm
+	.set noreorder
+gcc2_compiled.:
+.section	.rdata
+	.align	3
+.LC0:
+	.word	0x7ff00000		# inf
+	.word	0x00000000
+	.align	3
+.LC1:
+	.word	0xfff00000		# -inf
+	.word	0x00000000
+	.text
+	.align	2
+	.globl	func_8029BEA4
+	.ent	func_8029BEA4
+func_8029BEA4:
+	.frame	$sp,56,$31		# vars= 0, regs= 2/4, args= 16, extra= 0
+	.mask	0x80010000,-36
+	.fmask	0x00f00000,-8
+	.section .rdata
+RODATA_SYM_0:
+	.align 3
+	.word 0x00000000
+	.word 0x00000000
+	.text
+	.set noat
+	lui $at, %hi(RODATA_SYM_0)
+	ldc1 $f0, %lo(RODATA_SYM_0)($at)
+	.set at
+	subu	$sp,$sp,56
+	s.d	$f20,24($sp)
+	mov.d	$f20,$f14
+	sw	$31,20($sp)
+	sw	$16,16($sp)
+	s.d	$f23,48($sp)
+	s.d	$f22,40($sp)
+	s.d	$f21,32($sp)
+	c.eq.d	$f20,$f0
+	nop
+	bc1t	.L31
+	nop
+	c.eq.d	$f12,$f0
+	nop
+	bc1f	.L7
+	nop
+	c.lt.d	$f20,$f0
+	nop
+	bc1f	.L30
+	nop
+	l.d	$f0,.LC0
+	j	.L30
+	nop
+.L7:
+	c.lt.d	$f12,$f0
+	nop
+	bc1f	.L9
+	nop
+	trunc.w.d $f5,$f20,$3
+	mfc1	$16,$f5
+	#nop
+	mtc1	$16,$f0
+	cvt.d.w	$f0,$f0
+	c.eq.d	$f0,$f20
+	nop
+	bc1f	.L10
+	nop
+	.set	nomacro
+	jal	func_8029BD38
+	neg.d	$f12,$f12
+	.set	macro
+
+	andi	$2,$16,0x0001
+	mul.d	$f14,$f0,$f20
+	beq	$2,$0,.L11
+	nop
+	.section .rdata
+RODATA_SYM_1:
+	.align 3
+	.word 0xbbdfffff
+	.word 0xa0000001
+	.text
+	.set noat
+	lui $at, %hi(RODATA_SYM_1)
+	ldc1 $f0, %lo(RODATA_SYM_1)($at)
+	.set at
+	#nop
+	c.lt.d	$f0,$f14
+	nop
+	bc1f	.L22
+	nop
+	.section .rdata
+RODATA_SYM_2:
+	.align 3
+	.word 0x3bdfffff
+	.word 0xa0000001
+	.text
+	.set noat
+	lui $at, %hi(RODATA_SYM_2)
+	ldc1 $f0, %lo(RODATA_SYM_2)($at)
+	.set at
+	#nop
+	c.lt.d	$f14,$f0
+	.section .rdata
+RODATA_SYM_3:
+	.align 3
+	.word 0x3ff00000
+	.word 0x00000000
+	.text
+	.set noat
+	lui $at, %hi(RODATA_SYM_3)
+	ldc1 $f0, %lo(RODATA_SYM_3)($at)
+	.set at
+	.set	nomacro
+	bc1tl	.L30
+	neg.d	$f0,$f0
+	.set	macro
+
+	j	.L22
+	nop
+.L11:
+	.section .rdata
+RODATA_SYM_4:
+	.align 3
+	.word 0xbbdfffff
+	.word 0xa0000001
+	.text
+	.set noat
+	lui $at, %hi(RODATA_SYM_4)
+	ldc1 $f0, %lo(RODATA_SYM_4)($at)
+	.set at
+	#nop
+	c.lt.d	$f0,$f14
+	nop
+	bc1f	.L26
+	nop
+	.section .rdata
+RODATA_SYM_5:
+	.align 3
+	.word 0x3bdfffff
+	.word 0xa0000001
+	.text
+	.set noat
+	lui $at, %hi(RODATA_SYM_5)
+	ldc1 $f0, %lo(RODATA_SYM_5)($at)
+	.set at
+	#nop
+	c.lt.d	$f14,$f0
+	.section .rdata
+RODATA_SYM_6:
+	.align 3
+	.word 0x3ff00000
+	.word 0x00000000
+	.text
+	.set noat
+	lui $at, %hi(RODATA_SYM_6)
+	ldc1 $f0, %lo(RODATA_SYM_6)($at)
+	.set at
+	bc1f	.L26
+	nop
+	j	.L30
+	nop
+.L10:
+	.section .rdata
+RODATA_SYM_7:
+	.align 3
+	.word 0x3ff00000
+	.word 0x00000000
+	.text
+	.set noat
+	lui $at, %hi(RODATA_SYM_7)
+	ldc1 $f23, %lo(RODATA_SYM_7)($at)
+	.set at
+	#nop
+	div.d	$f0,$f23,$f20
+	trunc.w.d $f5,$f0,$3
+	mfc1	$16,$f5
+	#nop
+	mtc1	$16,$f0
+	cvt.d.w	$f0,$f0
+	mul.d	$f0,$f0,$f20
+	sub.d	$f0,$f20,$f0
+	.section .rdata
+RODATA_SYM_8:
+	.align 3
+	.word 0xbbdfffff
+	.word 0xa0000001
+	.text
+	.set noat
+	lui $at, %hi(RODATA_SYM_8)
+	ldc1 $f22, %lo(RODATA_SYM_8)($at)
+	.set at
+	#nop
+	c.lt.d	$f22,$f0
+	nop
+	bc1f	.L21
+	nop
+	.section .rdata
+RODATA_SYM_9:
+	.align 3
+	.word 0x3bdfffff
+	.word 0xa0000001
+	.text
+	.set noat
+	lui $at, %hi(RODATA_SYM_9)
+	ldc1 $f21, %lo(RODATA_SYM_9)($at)
+	.set at
+	#nop
+	c.lt.d	$f0,$f21
+	nop
+	.set	nomacro
+	bc1f	.L21
+	andi	$2,$16,0x0001
+	.set	macro
+
+	bne	$2,$0,.L20
+	nop
+.L21:
+	l.d	$f0,.LC1
+	j	.L30
+	nop
+.L20:
+	.set	nomacro
+	jal	func_8029BD38
+	neg.d	$f12,$f12
+	.set	macro
+
+	mul.d	$f14,$f0,$f20
+	c.lt.d	$f22,$f14
+	nop
+	bc1f	.L22
+	nop
+	c.lt.d	$f14,$f21
+	nop
+	.set	nomacro
+	bc1t	.L23
+	mov.d	$f0,$f23
+	.set	macro
+
+.L22:
+	.section .rdata
+RODATA_SYM_10:
+	.align 3
+	.word 0x3ff71547
+	.word 0x60000000
+	.text
+	.set noat
+	lui $at, %hi(RODATA_SYM_10)
+	ldc1 $f0, %lo(RODATA_SYM_10)($at)
+	.set at
+	#nop
+	mul.d	$f3,$f14,$f0
+	trunc.w.d $f5,$f3,$3
+	mfc1	$6,$f5
+	#nop
+	.set	nomacro
+	bltzl	$6,.L24
+	addu	$6,$6,-1
+	.set	macro
+
+.L24:
+	mtc1	$6,$f0
+	cvt.d.w	$f0,$f0
+	sub.d	$f0,$f3,$f0
+	.section .rdata
+RODATA_SYM_11:
+	.align 3
+	.word 0x3fe00000
+	.word 0x00000000
+	.text
+	.set noat
+	lui $at, %hi(RODATA_SYM_11)
+	ldc1 $f4, %lo(RODATA_SYM_11)($at)
+	.set at
+	#nop
+	c.le.d	$f4,$f0
+	nop
+	.set	nomacro
+	bc1tl	.L25
+	addu	$6,$6,1
+	.set	macro
+
+.L25:
+	.section .rdata
+RODATA_SYM_12:
+	.align 3
+	.word 0x3fe63000
+	.word 0x00000000
+	.text
+	.set noat
+	lui $at, %hi(RODATA_SYM_12)
+	ldc1 $f2, %lo(RODATA_SYM_12)($at)
+	.set at
+	mtc1	$6,$f0
+	cvt.d.w	$f0,$f0
+	mul.d	$f2,$f0,$f2
+	.section .rdata
+RODATA_SYM_13:
+	.align 3
+	.word 0x3f2bd010
+	.word 0x60000001
+	.text
+	.set noat
+	lui $at, %hi(RODATA_SYM_13)
+	ldc1 $f1, %lo(RODATA_SYM_13)($at)
+	.set at
+	#nop
+	mul.d	$f0,$f0,$f1
+	sub.d	$f2,$f14,$f2
+	add.d	$f2,$f2,$f0
+	mul.d	$f3,$f2,$f2
+	.section .rdata
+RODATA_SYM_14:
+	.align 3
+	.word 0x3ef152a4
+	.word 0x60000000
+	.text
+	.set noat
+	lui $at, %hi(RODATA_SYM_14)
+	ldc1 $f12, %lo(RODATA_SYM_14)($at)
+	.set at
+	#nop
+	mul.d	$f12,$f3,$f12
+	.section .rdata
+RODATA_SYM_15:
+	.align 3
+	.word 0x3f7c70e4
+	.word 0x60000000
+	.text
+	.set noat
+	lui $at, %hi(RODATA_SYM_15)
+	ldc1 $f0, %lo(RODATA_SYM_15)($at)
+	.set at
+	#nop
+	add.d	$f12,$f12,$f0
+	.section .rdata
+RODATA_SYM_16:
+	.align 3
+	.word 0x3f403f99
+	.word 0x60000000
+	.text
+	.set noat
+	lui $at, %hi(RODATA_SYM_16)
+	ldc1 $f0, %lo(RODATA_SYM_16)($at)
+	.set at
+	#nop
+	mul.d	$f0,$f3,$f0
+	nop
+	mul.d	$f12,$f12,$f3
+	.section .rdata
+RODATA_SYM_17:
+	.align 3
+	.word 0x3fac718e
+	.word 0x80000000
+	.text
+	.set noat
+	lui $at, %hi(RODATA_SYM_17)
+	ldc1 $f1, %lo(RODATA_SYM_17)($at)
+	.set at
+	#nop
+	add.d	$f0,$f0,$f1
+	mul.d	$f0,$f0,$f3
+	.section .rdata
+RODATA_SYM_18:
+	.align 3
+	.word 0x3fd00000
+	.word 0x00000000
+	.text
+	.set noat
+	lui $at, %hi(RODATA_SYM_18)
+	ldc1 $f1, %lo(RODATA_SYM_18)($at)
+	.set at
+	#nop
+	add.d	$f12,$f12,$f1
+	mul.d	$f12,$f12,$f2
+	add.d	$f0,$f0,$f4
+	sub.d	$f0,$f0,$f12
+	div.d	$f12,$f12,$f0
+	add.d	$f12,$f12,$f4
+	.set	nomacro
+	jal	func_8029BBA0
+	addu	$6,$6,1
+	.set	macro
+
+.L23:
+	.set	nomacro
+	j	.L30
+	neg.d	$f0,$f0
+	.set	macro
+
+.L9:
+	jal	func_8029BD38
+	nop
+	mul.d	$f14,$f0,$f20
+	.section .rdata
+RODATA_SYM_19:
+	.align 3
+	.word 0xbbdfffff
+	.word 0xa0000001
+	.text
+	.set noat
+	lui $at, %hi(RODATA_SYM_19)
+	ldc1 $f0, %lo(RODATA_SYM_19)($at)
+	.set at
+	#nop
+	c.lt.d	$f0,$f14
+	nop
+	bc1f	.L26
+	nop
+	.section .rdata
+RODATA_SYM_20:
+	.align 3
+	.word 0x3bdfffff
+	.word 0xa0000001
+	.text
+	.set noat
+	lui $at, %hi(RODATA_SYM_20)
+	ldc1 $f0, %lo(RODATA_SYM_20)($at)
+	.set at
+	#nop
+	c.lt.d	$f14,$f0
+	nop
+	bc1f	.L26
+	nop
+.L31:
+	.section .rdata
+RODATA_SYM_21:
+	.align 3
+	.word 0x3ff00000
+	.word 0x00000000
+	.text
+	.set noat
+	lui $at, %hi(RODATA_SYM_21)
+	ldc1 $f0, %lo(RODATA_SYM_21)($at)
+	.set at
+	j	.L30
+	nop
+.L26:
+	.section .rdata
+RODATA_SYM_22:
+	.align 3
+	.word 0x3ff71547
+	.word 0x60000000
+	.text
+	.set noat
+	lui $at, %hi(RODATA_SYM_22)
+	ldc1 $f0, %lo(RODATA_SYM_22)($at)
+	.set at
+	#nop
+	mul.d	$f3,$f14,$f0
+	trunc.w.d $f5,$f3,$3
+	mfc1	$6,$f5
+	#nop
+	.set	nomacro
+	bltzl	$6,.L28
+	addu	$6,$6,-1
+	.set	macro
+
+.L28:
+	mtc1	$6,$f0
+	cvt.d.w	$f0,$f0
+	sub.d	$f0,$f3,$f0
+	.section .rdata
+RODATA_SYM_23:
+	.align 3
+	.word 0x3fe00000
+	.word 0x00000000
+	.text
+	.set noat
+	lui $at, %hi(RODATA_SYM_23)
+	ldc1 $f4, %lo(RODATA_SYM_23)($at)
+	.set at
+	#nop
+	c.le.d	$f4,$f0
+	nop
+	.set	nomacro
+	bc1tl	.L29
+	addu	$6,$6,1
+	.set	macro
+
+.L29:
+	.section .rdata
+RODATA_SYM_24:
+	.align 3
+	.word 0x3fe63000
+	.word 0x00000000
+	.text
+	.set noat
+	lui $at, %hi(RODATA_SYM_24)
+	ldc1 $f2, %lo(RODATA_SYM_24)($at)
+	.set at
+	mtc1	$6,$f0
+	cvt.d.w	$f0,$f0
+	mul.d	$f2,$f0,$f2
+	.section .rdata
+RODATA_SYM_25:
+	.align 3
+	.word 0x3f2bd010
+	.word 0x60000001
+	.text
+	.set noat
+	lui $at, %hi(RODATA_SYM_25)
+	ldc1 $f1, %lo(RODATA_SYM_25)($at)
+	.set at
+	#nop
+	mul.d	$f0,$f0,$f1
+	sub.d	$f2,$f14,$f2
+	add.d	$f2,$f2,$f0
+	mul.d	$f3,$f2,$f2
+	.section .rdata
+RODATA_SYM_26:
+	.align 3
+	.word 0x3ef152a4
+	.word 0x60000000
+	.text
+	.set noat
+	lui $at, %hi(RODATA_SYM_26)
+	ldc1 $f12, %lo(RODATA_SYM_26)($at)
+	.set at
+	#nop
+	mul.d	$f12,$f3,$f12
+	.section .rdata
+RODATA_SYM_27:
+	.align 3
+	.word 0x3f7c70e4
+	.word 0x60000000
+	.text
+	.set noat
+	lui $at, %hi(RODATA_SYM_27)
+	ldc1 $f0, %lo(RODATA_SYM_27)($at)
+	.set at
+	#nop
+	add.d	$f12,$f12,$f0
+	.section .rdata
+RODATA_SYM_28:
+	.align 3
+	.word 0x3f403f99
+	.word 0x60000000
+	.text
+	.set noat
+	lui $at, %hi(RODATA_SYM_28)
+	ldc1 $f0, %lo(RODATA_SYM_28)($at)
+	.set at
+	#nop
+	mul.d	$f0,$f3,$f0
+	nop
+	mul.d	$f12,$f12,$f3
+	.section .rdata
+RODATA_SYM_29:
+	.align 3
+	.word 0x3fac718e
+	.word 0x80000000
+	.text
+	.set noat
+	lui $at, %hi(RODATA_SYM_29)
+	ldc1 $f1, %lo(RODATA_SYM_29)($at)
+	.set at
+	#nop
+	add.d	$f0,$f0,$f1
+	mul.d	$f0,$f0,$f3
+	.section .rdata
+RODATA_SYM_30:
+	.align 3
+	.word 0x3fd00000
+	.word 0x00000000
+	.text
+	.set noat
+	lui $at, %hi(RODATA_SYM_30)
+	ldc1 $f1, %lo(RODATA_SYM_30)($at)
+	.set at
+	#nop
+	add.d	$f12,$f12,$f1
+	mul.d	$f12,$f12,$f2
+	add.d	$f0,$f0,$f4
+	sub.d	$f0,$f0,$f12
+	div.d	$f12,$f12,$f0
+	add.d	$f12,$f12,$f4
+	.set	nomacro
+	jal	func_8029BBA0
+	addu	$6,$6,1
+	.set	macro
+
+.L30:
+	lw	$31,20($sp)
+	lw	$16,16($sp)
+	l.d	$f23,48($sp)
+	l.d	$f22,40($sp)
+	l.d	$f21,32($sp)
+	l.d	$f20,24($sp)
+	#nop
+	.set	nomacro
+	j	$31
+	addu	$sp,$sp,56
+	.set	macro
+
+	.end	func_8029BEA4
+.Lfe1:

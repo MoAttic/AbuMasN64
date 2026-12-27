@@ -23,7 +23,7 @@ The first form writes normalised assembly to stdout. The second assembles it wit
 
 ## Development
 
-Run `ci/check` with the GNU MIPS assembler path as its first argument.
+Run `ci/check`. Its unit tests mock the assembler, so it needs none installed.
 
 ## Credits
 

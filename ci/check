@@ -1,13 +1,13 @@
 #!/bin/sh
 set -eu
 
-# Input: path or command name of GNU MIPS as. Needs a C compiler with static libc, make, python3 and rg.
-if [ "$#" -ne 1 ]; then echo 'usage: ci/check GNU_MIPS_AS' >&2; exit 1; fi
-for tool in cc make python3 bash rg; do
+# Needs a C compiler with static libc, make, bash and rg.
+if [ "$#" -ne 0 ]; then echo 'usage: ci/check' >&2; exit 1; fi
+for tool in cc make bash rg; do
     command -v "$tool" >/dev/null 2>&1 || { echo "missing tool: $tool" >&2; exit 1; }
 done
 cd "$(dirname "$0")/.."
 status=0
-bin/test "$1" || status=1
+bin/test || status=1
 bin/hygiene || status=1
 exit "$status"

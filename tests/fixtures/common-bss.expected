@@ -1,0 +1,43 @@
+	.file	1 "sample.i"
+.macro glabel label
+    .global \label
+    \label:
+.endm
+.macro dlabel label
+    .global \label
+    \label:
+.endm
+.macro move a, b
+    addu \a, \b, $0
+.endm
+.macro b target
+    bgez $0, \target
+.endm
+	.set noreorder
+gcc2_compiled.:
+	.text
+	.align	2
+	.globl	local_address
+	.ent	local_address
+local_address:
+	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
+	.fmask	0x00000000,0
+	la	$2,local_words
+	j	$31
+	nop
+	.end	local_address
+.Lfe1:
+	.local	local_words
+	.section	.bss
+	.align 3
+	.globl local_words
+local_words:
+	.space 12
+	.globl shared_small
+shared_small:
+	.space 4
+	.align 3
+	.globl shared_large
+shared_large:
+	.space 8

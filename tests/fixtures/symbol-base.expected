@@ -1,0 +1,75 @@
+	.file	1 "sample.i"
+.macro glabel label
+    .global \label
+    \label:
+.endm
+.macro dlabel label
+    .global \label
+    \label:
+.endm
+.macro move a, b
+    addu \a, \b, $0
+.endm
+.macro b target
+    bgez $0, \target
+.endm
+	.set noreorder
+gcc2_compiled.:
+	.text
+	.align	2
+	.globl	func_80405160
+	.ent	func_80405160
+func_80405160:
+	.frame	$sp,0,$31		# vars= 0, regs= 0/0, args= 0, extra= 0
+	.mask	0x00000000,0
+	.fmask	0x00000000,0
+	sll	$6,$4,2
+	.set noat
+	lui $at, %hi(D_801534F0)
+	addu $at, $at, $6
+	lw $3, %lo(D_801534F0)($at)
+	.set at
+	addiu $2,$0,3
+	.set	nomacro
+	bne	$3,$2,.L7
+	addiu $2,$0,-2
+	.set	macro
+
+	.set noat
+	lui $at, %hi(D_80153500)
+	addu $at, $at, $6
+	lw $2, %lo(D_80153500)($at)
+	.set at
+	#nop
+	.set	nomacro
+	bnel	$2,$0,.L3
+	sw	$0,0($5)
+	.set	macro
+
+	sll	$2,$4,7
+	addu	$2,$2,$4
+	lw	$3,D_800E2854
+	sll	$2,$2,2
+	addu	$2,$2,$3
+	lw	$2,0($2)
+	#nop
+	.set	nomacro
+	bltzl	$2,.L4
+	addu	$2,$2,255
+	.set	macro
+
+.L4:
+	sra	$2,$2,8
+	sw	$2,0($5)
+.L3:
+	sll	$2,$4,2
+	.set noat
+	lui $at, %hi(D_80153500)
+	addu $at, $at, $2
+	lw $2, %lo(D_80153500)($at)
+	.set at
+.L7:
+	j	$31
+	nop
+	.end	func_80405160
+.Lfe1:

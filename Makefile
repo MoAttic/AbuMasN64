@@ -9,6 +9,12 @@ build/abumas: $(SOURCES) $(HEADERS)
 	mkdir -p build
 	$(CC) $(WARNINGS) $(CFLAGS) -static -o $@ $(SOURCES) -lm
 
+MOCKED = die read_file make_parents pipe fork write close waitpid fputs fflush
+
+build/test_abumas: tests/test_abumas.c csrc/asn64.c csrc/util.c $(HEADERS)
+	mkdir -p build
+	$(CC) $(WARNINGS) $(CFLAGS) -Icsrc $(MOCKED:%=-Wl,--wrap=%) -o $@ tests/test_abumas.c csrc/asn64.c csrc/util.c -lm
+
 .PHONY: clean
 clean:
-	rm -f build/abumas
+	rm -f build/abumas build/test_abumas
