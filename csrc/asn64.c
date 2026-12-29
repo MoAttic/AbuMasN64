@@ -578,8 +578,9 @@ static char *schedule(const char *text) {
             } else if (strcmp(identifier, "mflo") == 0 || strcmp(identifier, "mfhi") == 0) {
                 delay_count = 3;
                 delay_location = out.len + 1;
-            } else if (strcmp(identifier, "mult") == 0 || strcmp(identifier, "mul.s") == 0 || strcmp(identifier, "mul.d") == 0) {
-                bool is_mult = strcmp(identifier, "mult") == 0;
+            } else if (strcmp(identifier, "mult") == 0 || strcmp(identifier, "multu") == 0 || strcmp(identifier, "mul.s") == 0 ||
+                       strcmp(identifier, "mul.d") == 0) {
+                bool is_mult = strcmp(identifier, "mult") == 0 || strcmp(identifier, "multu") == 0;
                 if (delay_slot && !is_reorder && delay_count <= 0) {
                     vec_insert(&out, out.len - 1, line);
                     line = xstrdup(NOP);

@@ -3,7 +3,7 @@
 #ifndef ABUMAS_H
 #define ABUMAS_H
 
-#define ABUMAS_VERSION "0.5.0"
+#define ABUMAS_VERSION "0.5.1"
 
 char *asn64_normalize(const char *text);
 int asn64_main(int argc, char **argv);
