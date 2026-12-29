@@ -2,7 +2,8 @@
 set -eu
 
 # Needs a C compiler with static libc, make, bash and rg.
-if [ "$#" -ne 0 ]; then echo 'usage: ci/build' >&2; exit 1; fi
+# The mainline runner names a folder: a green run leaves the binary there.
+if [ "$#" -gt 1 ]; then echo 'usage: ci/build [OUTPUT_FOLDER]' >&2; exit 1; fi
 for tool in cc make bash rg; do
     command -v "$tool" >/dev/null 2>&1 || { echo "missing tool: $tool" >&2; exit 1; }
 done
@@ -10,4 +11,5 @@ cd "$(dirname "$0")/.."
 status=0
 bin/test || status=1
 bin/hygiene || status=1
+if [ "$status" -eq 0 ] && [ "$#" -eq 1 ]; then cp build/abumas "$1/"; fi
 exit "$status"
