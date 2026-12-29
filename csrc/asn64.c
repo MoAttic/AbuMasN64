@@ -551,6 +551,8 @@ static char *schedule(const char *text) {
                 if (value >= -32768 && value <= 32767) {
                     free(line);
                     line = xformat("\taddiu %s,$0,%lld\n", operands.items[0], value);
+                } else if ((value < 0 || value > 65535) && (value & 65535) != 0) {
+                    instruction_count = 2; /* GNU as expands it to lui and ori */
                 }
                 vec_free(&operands);
             } else if (strcmp(identifier, "li.s") == 0 || strcmp(identifier, "li.d") == 0) {

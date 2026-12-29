@@ -23,7 +23,7 @@ The first form writes normalised assembly to stdout. The second assembles it wit
 
 ## Development
 
-Run `ci/check`. Its unit tests mock the assembler, so it needs none installed.
+Run `ci/build`. Its unit tests mock the assembler, so it needs none installed.
 
 ## Credits
 

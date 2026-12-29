@@ -2,7 +2,7 @@
 set -eu
 
 # Needs a C compiler with static libc, make, bash and rg.
-if [ "$#" -ne 0 ]; then echo 'usage: ci/check' >&2; exit 1; fi
+if [ "$#" -ne 0 ]; then echo 'usage: ci/build' >&2; exit 1; fi
 for tool in cc make bash rg; do
     command -v "$tool" >/dev/null 2>&1 || { echo "missing tool: $tool" >&2; exit 1; }
 done

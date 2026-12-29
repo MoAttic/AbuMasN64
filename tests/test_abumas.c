@@ -198,9 +198,10 @@ static const struct {
     const char *load;
     int padding;
 } HAZARD_CASES[] = {{"lw $2,constant", 0}, {"lw $2,constant($0)", 0}, {"lw $2,constant($3)", 0}, {"lw $2,0($3)", 1},
-                    {"lw $2,12", 1},       {"lw $2,0x80001234", 0}};
+                    {"lw $2,12", 1},       {"lw $2,0x80001234", 0},  {"li $2,0xaaaaaaab", 0},  {"li $2,0x10000", 1},
+                    {"li $2,40000", 1}};
 
-static void test_load_after_mflo_counts_every_emitted_instruction(const char *load, int padding) {
+static void test_line_after_mflo_counts_every_emitted_instruction(const char *load, int padding) {
     setup(load, "");
     char *source = xformat(".set noreorder\nmflo $3\n%s\nmult $2,$2\n", load);
     if (setjmp(mock.refused)) {
@@ -289,7 +290,7 @@ int main(void) {
         test_string_literal_lowers_to_exact_bytes(STRING_CASES[i].name, STRING_CASES[i].source, STRING_CASES[i].expected,
                                                   STRING_CASES[i].size);
     for (size_t i = 0; i < COUNT(HAZARD_CASES); i++, tests++)
-        test_load_after_mflo_counts_every_emitted_instruction(HAZARD_CASES[i].load, HAZARD_CASES[i].padding);
+        test_line_after_mflo_counts_every_emitted_instruction(HAZARD_CASES[i].load, HAZARD_CASES[i].padding);
     test_main_prints_normalized_stdin(), tests++;
     test_main_pipes_normalized_source_to_assembler(), tests++;
     test_main_refuses_a_failed_assembler(), tests++;
