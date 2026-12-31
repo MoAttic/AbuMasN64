@@ -2,9 +2,9 @@
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 status=0
-rg -n -i --glob '!hygiene' \
+git grep -n -i -E \
     '\b(ai|agents?|lanes?|models?|claude|openai|chatgpt|codex)\b|/(home|mnt|Users|opt|tmp)/' \
-    csrc tests bin ci Makefile README.md || status=$?
+    -- csrc tests bin ci Makefile README.md ':!bin/hygiene' || status=$?
 if [[ "$status" -eq 0 ]]; then
     exit 1
 fi
